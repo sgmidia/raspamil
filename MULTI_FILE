@@ -1,0 +1,48 @@
+// lib/data.ts
+import { lsSet } from './storage';
+import { getUsersLocal } from './getUsersLocal';
+import { User } from './types';
+
+export function setUserScratchWinsLocal(userId: string, wins: number): User {
+  // Existing implementation of setUserScratchWinsLocal
+}
+
+export function setUserScratchWinBonusLocal(userId: string, bonus: number): User {
+  // aceita fração (0-1) ou percentual (0-100)
+  const normalized = bonus > 1 ? bonus / 100 : bonus;
+  const users = getUsersLocal();
+  const i = users.findIndex((u) => u.id === userId);
+  if (i === -1) throw new Error("Usuário não encontrado");
+  const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
+  users[i].scratch_win_chance_bonus = clamp01(Number.isFinite(normalized) ? normalized : 0);
+  users[i].updated_at = new Date().toISOString();
+  lsSet("users", users);
+  return users[i];
+}
+
+// lib/types.ts
+export type User = {
+  id: string;
+  total_deposits?: number;
+  allow_scratch_wins?: boolean;
+  scratch_win_chance_bonus?: number;
+  updated_at?: string;
+};
+
+// components/raspadinha-interativa.tsx
+import { Prize } from './Prize';
+import { User } from './User';
+
+function effectiveChance(p: Prize, u?: User) {
+  const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
+  const base = clamp01(p.chance || 0);
+
+  let depositBonus = 0;
+  if (p.gatingMode === "deposit-chance" && p.depositUnit && p.perUnitChancePercent != null && u) {
+    const units = Math.floor((u.total_deposits || 0) / Math.max(1, p.depositUnit));
+    depositBonus = clamp01((units * (p.perUnitChancePercent || 0)) / 100);
+  }
+
+  const userBonus = clamp01(u?.scratch_win_chance_bonus ?? 0);
+  return clamp01(base + depositBonus + userBonus);
+}

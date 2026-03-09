@@ -1,0 +1,161 @@
+/* Escopo do Admin: garante uso de vars de tema e boa legibilidade */
+.admin-scope {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+/* Tipografia e links */
+.admin-scope a {
+  color: hsl(var(--primary));
+}
+.admin-scope a:hover {
+  color: hsl(var(--secondary));
+}
+
+/* Cartões e superfícies comuns */
+.admin-scope .card,
+.admin-scope .surface,
+.admin-scope .shadcn-card,
+.admin-scope .bg-card {
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+}
+
+/* Borda padrão */
+.admin-scope .border-default {
+  border-color: hsl(var(--border));
+}
+
+/* Inputs básicos */
+.admin-scope input,
+.admin-scope select,
+.admin-scope textarea {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--input));
+}
+
+/* SVGs e textos internos de SVG */
+.admin-scope svg {
+  color: hsl(var(--foreground));
+}
+.admin-scope svg text {
+  fill: hsl(var(--foreground));
+}
+.admin-scope .fill-current {
+  fill: currentColor;
+}
+.admin-scope .stroke-current {
+  stroke: currentColor;
+}
+
+/* Neutraliza casos de text-black que causam ilegibilidade em dark */
+.admin-scope .text-black {
+  color: hsl(var(--foreground)) !important;
+}
+.admin-scope .fill-black {
+  fill: hsl(var(--foreground)) !important;
+}
+.admin-scope .stroke-black {
+  stroke: hsl(var(--foreground)) !important;
+}
+
+/* Espaçamento base */
+.admin-scope .container {
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Botões simples de referência (shadcn já usa vars) */
+.admin-scope .btn-primary {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.admin-scope .btn-secondary {
+  background-color: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+}
+
+/* Tabelas */
+.admin-scope table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.admin-scope thead th {
+  color: hsl(var(--muted-foreground));
+  border-bottom: 1px solid hsl(var(--border));
+}
+.admin-scope tbody td {
+  border-top: 1px solid hsl(var(--border));
+}
+
+/* Utilitário de texto suavizado no Admin */
+html.antialiased .admin-scope {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Tema brasileiro chamativo (Admin) --- */
+.admin-scope .admin-card-br {
+  background: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(30 30% 8%) 100%);
+  border: 1px solid hsl(38 92% 50% / 0.2);
+}
+
+.admin-scope .admin-header-br {
+  background: linear-gradient(90deg, hsl(38 92% 50% / 0.12) 0%, transparent 60%);
+  border-bottom: 1px solid hsl(38 92% 50% / 0.15);
+}
+
+.admin-scope .admin-kpi-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.admin-scope .admin-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -8px hsl(38 92% 50% / 0.2);
+}
+
+.admin-scope .admin-input-br:focus {
+  border-color: hsl(38 92% 50% / 0.5);
+}
+
+.admin-scope .admin-btn-export:hover {
+  box-shadow: 0 6px 20px -4px hsl(142 76% 36% / 0.4);
+}
+
+/* Sidebar tema BR */
+.admin-scope [data-sidebar="sidebar"] {
+  background: linear-gradient(180deg, hsl(220 25% 8%) 0%, hsl(220 20% 6%) 100%);
+  border-right: 2px solid hsl(38 92% 50% / 0.25);
+}
+.admin-scope [data-sidebar="menu-button"][data-active="true"] {
+  background: linear-gradient(90deg, hsl(38 92% 50% / 0.2) 0%, hsl(38 92% 50% / 0.08) 100%) !important;
+  color: hsl(38 92% 50%) !important;
+  font-weight: 600;
+  border-left: 3px solid hsl(38 92% 50%);
+}
+.admin-scope [data-sidebar="header"] {
+  border-bottom-color: hsl(38 92% 50% / 0.2);
+}
+.admin-scope [data-sidebar="group-label"] {
+  color: hsl(38 92% 50% / 0.9);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.admin-scope [data-sidebar="trigger"] {
+  color: hsl(38 92% 50%);
+}
+.admin-scope [data-sidebar="trigger"]:hover {
+  background: hsl(38 92% 50% / 0.15);
+  color: hsl(38 92% 50%);
+}
+.admin-scope .admin-nav-brand {
+  color: hsl(38 92% 50%);
+  font-weight: 700;
+  text-shadow: 0 0 20px hsl(38 92% 50% / 0.3);
+}
+.admin-scope .admin-nav-footer-link:hover {
+  background: hsl(38 92% 50% / 0.15);
+  color: hsl(38 92% 50%);
+}
